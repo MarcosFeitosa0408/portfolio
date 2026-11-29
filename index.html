@@ -82,6 +82,35 @@
     #solucoes .service-bottom p { flex-basis: 100%; color: #a5bdd4; font-size: .85rem; }
     #solucoes a:focus-visible { outline: 2px solid #00d4ff; outline-offset: 4px; }
     @media (max-width: 800px) { #solucoes .service-grid { grid-template-columns: 1fr; max-width: 540px; } }
+    .premium-section{padding:36px 20px;scroll-margin-top:80px}
+    .premium-banner{position:relative;overflow:hidden;max-width:1120px;margin:auto;padding:clamp(24px,5vw,58px);display:grid;grid-template-columns:1.1fr 1fr;gap:36px;align-items:center;border-radius:25px;border:1px solid #887bff77;background:radial-gradient(ellipse at 90% 20%,#6725ae70,transparent 65%),radial-gradient(ellipse at 0% 80%,#1658b766,transparent 65%),linear-gradient(125deg,#080d25,#20103d);box-shadow:0 0 40px #6655ff26;color:#f5f4ff}
+    .premium-kicker{color:#92dcff;font-size:.72rem;letter-spacing:.14em;font-weight:700}
+    .premium-copy h2{font-family:'Exo 2',sans-serif;font-size:clamp(2rem,4vw,3.8rem);line-height:1.08;margin:18px 0;letter-spacing:-.03em}
+    .premium-copy h2 span{color:#b7a0ff}
+    .premium-copy p{color:#c5d2ef;line-height:1.65;margin-bottom:22px}
+    .premium-cta{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(100deg,#70e7ff,#b99aff);color:#10132c;font-weight:700;border-radius:12px;padding:13px 18px;text-decoration:none;box-shadow:0 0 24px #9a7aff55}
+    .premium-copy small{display:block;color:#b8c7e6;margin-top:12px}
+    .premium-visual{perspective:900px;min-width:0}
+    .premium-holo{padding:22px;border-radius:20px;background:linear-gradient(145deg,#1d3367bb,#30174dbb);border:1px solid #afa2ff88;box-shadow:0 0 36px #7c3aed55;transform:rotateY(-8deg) rotateX(5deg);animation:premium-float 7s ease-in-out 3}
+    .premium-holo-head{font-size:.68rem;letter-spacing:.12em;color:#a9dcff;display:flex;justify-content:space-between}
+    .premium-holo-head span{color:#80f0dc}
+    .premium-metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+    .premium-metrics div{background:#0c1536aa;border:1px solid #a5a4ff33;border-radius:12px;padding:12px}
+    .premium-metrics strong{display:block;font-size:2rem;color:#87eaff}
+    .premium-holo small{display:block;font-size:.72rem;color:#c1c8e8}
+    .premium-chart{display:block;width:100%;height:auto}
+    .premium-flow{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+    .premium-flow span{font-size:.65rem;color:#d9d3ff;padding:5px 8px;border:1px solid #a99aff66;border-radius:6px}
+    @keyframes premium-float{50%{transform:rotateY(-5deg) rotateX(3deg) translateY(-8px)}}
+    #modalPremium{position:fixed;inset:0;margin:auto;max-width:min(660px,calc(100% - 32px));width:100%;max-height:calc(100dvh - 32px);overflow:auto;border:1px solid #9e8aff88;border-radius:22px;padding:30px;background:linear-gradient(145deg,#101d3c,#24133f);color:#e5e8ff}
+    #modalPremium::backdrop{background:#03040bd9}
+    #modalPremium h2{color:#b7a0ff;margin:14px 0}
+    #modalPremium p{line-height:1.7;margin:15px 0;color:#c8d2ec}
+    #modalPremium .premium-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+    #modalPremium .premium-close{color:#fff;border:1px solid #a5a4ff66;border-radius:8px;padding:6px 12px;background:transparent;cursor:pointer}
+    .premium-cta:focus-visible,#modalPremium a:focus-visible,#modalPremium button:focus-visible{outline:3px solid #78eaff;outline-offset:4px}
+    @media(max-width:800px){.premium-banner{grid-template-columns:1fr;gap:24px}.premium-holo{transform:none;animation:none}.premium-cta{font-size:.9rem}}
+    @media(prefers-reduced-motion:reduce){.premium-holo{animation:none;transform:none}}
   </style>
 </head>
 <body>
@@ -139,6 +168,27 @@
     </div>
   </div>
   <div class="scroll-hint" aria-hidden="true"><div class="scroll-line"></div>scroll</div>
+</section>
+
+<section id="premium-experience" aria-labelledby="premium-title" class="premium-section">
+  <div class="premium-banner">
+    <div class="premium-copy">
+      <span class="premium-kicker">PREMIUM AI EXPERIENCE · SOLUÇÕES EMPRESARIAIS</span>
+      <h2 id="premium-title">Menos trabalho manual.<br><span>Mais inteligência.</span></h2>
+      <p>Dashboards, automação de processos e qualidade de dados para pequenas e médias empresas.</p>
+      <a class="premium-cta" href="https://premium-ai-experience.pages.dev/" target="_blank" rel="noopener noreferrer">Conheça as soluções e simule seu orçamento <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+      <small>Serviços a partir de R$ 197 · Orçamento personalizado</small>
+    </div>
+    <div class="premium-visual" aria-hidden="true">
+      <div class="premium-holo">
+        <div class="premium-holo-head">INTELIGÊNCIA EMPRESARIAL <span>●</span></div>
+        <div class="premium-metrics"><div><strong>+15%</strong><small>Vendas · case real</small></div><div><strong>8</strong><small>Lojas analisadas</small></div></div>
+        <svg viewBox="0 0 340 120" class="premium-chart"><defs><linearGradient id="premium-gradient" x1="0" x2="1"><stop stop-color="#56e9ff"/><stop offset="1" stop-color="#c084fc"/></linearGradient><linearGradient id="premium-area" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#8b5cf6" stop-opacity=".5"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/></linearGradient></defs><path d="M0 30H340 M0 60H340 M0 90H340" stroke="#a5b4fc" opacity=".18"/><path d="M0 105L45 80L90 91L135 51L180 65L225 36L270 45L340 8V120H0Z" fill="url(#premium-area)"/><path d="M0 105L45 80L90 91L135 51L180 65L225 36L270 45L340 8" fill="none" stroke="url(#premium-gradient)" stroke-width="4" stroke-linecap="round"/></svg>
+        <div class="premium-flow"><span>DADOS</span><span>AUTOMAÇÃO</span><span>DECISÃO</span></div>
+        <small>Gráfico ilustrativo</small>
+      </div>
+    </div>
+  </div>
 </section>
 
 <section id="sobre" aria-label="Sobre mim">
@@ -235,6 +285,7 @@
       <p>Valores iniciais de referência. O orçamento final depende do escopo e da complexidade do serviço.</p>
       <a class="btn-p" href="https://wa.me/5511952247141?text=Ol%C3%A1!%20Gostaria%20de%20conversar%20sobre%20uma%20solu%C3%A7%C3%A3o%20para%20minha%20empresa." target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Conversar sobre meu negócio</a>
       <a class="btn-g" href="#case">Conhecer case real</a>
+      <a class="premium-cta" href="https://premium-ai-experience.pages.dev/" target="_blank" rel="noopener noreferrer">Abrir experiência comercial ↗</a>
     </div>
   </div>
 </section>
@@ -299,12 +350,13 @@
           <span class="cat-arr">▼</span>
         </div>
         <div class="cat-submenu hidden" id="catIA">
-          <button type="button" class="sub-btn" aria-haspopup="dialog" aria-controls="modalERP" onclick="document.getElementById('modalERP').showModal(); document.body.style.overflow='hidden'"><i class="fa-solid fa-chart-line" aria-hidden="true"></i>Projeto 1 — ERP Business Platform</button>
-          <button class="sub-btn" onclick="abrirModalCustomer()"><i class="fa-solid fa-arrow-up-right-from-square"></i>Projeto 2 — Customer Shield Analytics</button>
-          <button class="sub-btn" onclick="window.open('https://marcosfeitosa0408.github.io/ai-content-strategy/','_blank')"><i class="fa-solid fa-arrow-up-right-from-square"></i>Projeto 3 — IA para Conteúdo Estratégico</button>
-          <button class="sub-btn" onclick="window.open('https://gamma.app/docs/PREVISAO-DE-DEMANDA-LOGISTICA-ufhomlwxixqe3iv?mode=doc','_blank')"><i class="fa-solid fa-arrow-up-right-from-square"></i>Projeto 4 — Previsão Logística</button>
-          <button class="sub-btn" onclick="window.open('https://gamma.app/docs/Impulsionando-as-Vendas-Guia-Completo-para-o-Sucesso-plpmlg14j6p99bv?mode=doc','_blank')"><i class="fa-solid fa-arrow-up-right-from-square"></i>Projeto 5 — Impulsionando Vendas</button>
-          <button class="sub-btn" onclick="window.open('https://github.com/MarcosFeitosa0408/site-analista-dados/blob/main/Sua-empresa-pode-estar-perdendo-talentos-e-nem-sabe-o-porque_Turnover(1).pptx','_blank')"><i class="fa-solid fa-arrow-up-right-from-square"></i>Projeto 6 — Excel + IA</button>
+          <button type="button" class="sub-btn" aria-haspopup="dialog" aria-controls="modalPremium" onclick="document.getElementById('modalPremium').showModal(); document.body.style.overflow='hidden'"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>Projeto 1 — Premium AI Experience</button>
+          <button type="button" class="sub-btn" aria-haspopup="dialog" aria-controls="modalERP" onclick="document.getElementById('modalERP').showModal(); document.body.style.overflow='hidden'"><i class="fa-solid fa-chart-line" aria-hidden="true"></i>Projeto 2 — ERP Business Platform</button>
+          <button class="sub-btn" onclick="abrirModalCustomer()"><i class="fa-solid fa-arrow-up-right-from-square"></i>Projeto 3 — Customer Shield Analytics</button>
+          <button class="sub-btn" onclick="window.open('https://marcosfeitosa0408.github.io/ai-content-strategy/','_blank')"><i class="fa-solid fa-arrow-up-right-from-square"></i>Projeto 4 — IA para Conteúdo Estratégico</button>
+          <button class="sub-btn" onclick="window.open('https://gamma.app/docs/PREVISAO-DE-DEMANDA-LOGISTICA-ufhomlwxixqe3iv?mode=doc','_blank')"><i class="fa-solid fa-arrow-up-right-from-square"></i>Projeto 5 — Previsão Logística</button>
+          <button class="sub-btn" onclick="window.open('https://gamma.app/docs/Impulsionando-as-Vendas-Guia-Completo-para-o-Sucesso-plpmlg14j6p99bv?mode=doc','_blank')"><i class="fa-solid fa-arrow-up-right-from-square"></i>Projeto 6 — Impulsionando Vendas</button>
+          <button class="sub-btn" onclick="window.open('https://github.com/MarcosFeitosa0408/site-analista-dados/blob/main/Sua-empresa-pode-estar-perdendo-talentos-e-nem-sabe-o-porque_Turnover(1).pptx','_blank')"><i class="fa-solid fa-arrow-up-right-from-square"></i>Projeto 7 — Excel + IA</button>
         </div>
       </div>
 
@@ -765,6 +817,14 @@ A <strong>EDAP</strong> valida a qualidade dos dados por meio de regras e indica
   <a class="btn-p" href="https://youtu.be/R5Rl8qU1rbY" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-youtube" aria-hidden="true"></i> Assistir à apresentação no YouTube</a>
 </dialog>
 
+<dialog id="modalPremium" aria-labelledby="premium-modal-title" onclose="document.body.style.overflow=''">
+  <form method="dialog"><button class="premium-close" autofocus>Fechar ✕</button></form>
+  <p class="premium-kicker">PROJETO WEB · DESENVOLVIDO COM APOIO DE IA</p>
+  <h2 id="premium-modal-title">Premium AI Experience</h2>
+  <p>Página comercial interativa para apresentar serviços de Business Intelligence, automação e qualidade de dados. Conta com visual holográfico, seleção de serviços, estimativa inicial de orçamento e mensagens personalizadas pelo WhatsApp.</p>
+  <p><strong>Tecnologias:</strong> HTML, CSS, JavaScript e SVG. Hospedagem Cloudflare Pages com publicação automática pelo GitHub. A interface foi desenvolvida com apoio de IA; não utiliza um modelo de IA em execução.</p>
+  <div class="premium-actions"><a class="premium-cta" href="https://premium-ai-experience.pages.dev/" target="_blank" rel="noopener noreferrer">Acessar plataforma ↗</a><a class="btn-g" href="https://github.com/MarcosFeitosa0408/premium-ai-experience" target="_blank" rel="noopener noreferrer">Ver código no GitHub ↗</a></div>
+</dialog>
 </body>
 </html>
 
