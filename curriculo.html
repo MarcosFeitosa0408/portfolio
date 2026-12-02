@@ -12,7 +12,7 @@
 </head>
 <body>
 <div class="wrap">
-<header class="top"><a class="brand" href="./">Marcos<span>_Feitosa</span></a><div class="actions"><a class="btn" href="./">Voltar ao portfólio</a><button class="btn primary" id="print" type="button">Imprimir / Salvar PDF</button></div></header>
+<header class="top"><a class="brand" href="./">Marcos<span>_Feitosa</span></a><div class="actions"><a class="btn" href="./">Voltar ao portfólio</a></div></header>
 <main>
 <div class="hero"><div><span class="kicker">Currículo profissional · São Paulo, Brasil</span><h1>Marcos Feitosa</h1><p class="lead">Analista de Dados | Business Intelligence</p><p class="muted">Power BI · SQL · Python · Excel Avançado · ETL · KPIs</p><div class="contact"><a href="mailto:marcosfeitosa.analista@gmail.com">marcosfeitosa.analista@gmail.com</a><a href="tel:+5511952247141">+55 11 95224-7141</a><a href="https://www.linkedin.com/in/marcosfeitosa-analista/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="https://github.com/MarcosFeitosa0408" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></div><aside class="business" aria-label="Identificação para prestação de serviços"><span class="kicker">Prestação de serviços</span><strong>CNPJ: 46.034.163/0001-96</strong><p>Identificação empresarial de Marcos Feitosa.</p><button class="btn no-print" id="copy" type="button">Copiar CNPJ</button><span id="copy-status" class="no-print" role="status" aria-live="polite"></span></aside></div>
 <div class="metrics" aria-label="Destaques do projeto NerdCell"><div class="metric"><b>4</b><span>Dashboards desenvolvidos</span></div><div class="metric"><b>18</b><span>KPIs acompanhados</span></div><div class="metric"><b>8</b><span>Lojas monitoradas</span></div><div class="metric"><b>≈15%</b><span>Aumento nas vendas</span></div></div>
@@ -40,10 +40,6 @@ const search=document.querySelector('#skill-search');
 const normalize=value=>value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 search.addEventListener('input',()=>{const query=normalize(search.value.trim());let count=0;rows.forEach(row=>{row.hidden=!normalize(row.textContent).includes(query);if(!row.hidden)count++});document.querySelector('#skill-status').textContent=query?(count?count+' categorias encontradas.':'Nenhuma competência encontrada. Tente outro termo.') : ''});
 document.querySelector('#copy').addEventListener('click',async()=>{const status=document.querySelector('#copy-status');try{await navigator.clipboard.writeText('46.034.163/0001-96');status.textContent='CNPJ copiado!'}catch{status.textContent='Selecione e copie: 46.034.163/0001-96'}});
-document.querySelector('#print').addEventListener('click',()=>window.print());
-let printState;
-window.addEventListener('beforeprint',()=>{printState={hidden:rows.map(row=>row.hidden),open:[...document.querySelectorAll('details')].map(item=>item.open)};rows.forEach(row=>row.hidden=false);document.querySelectorAll('details').forEach(item=>item.open=true)});
-window.addEventListener('afterprint',()=>{if(!printState)return;rows.forEach((row,i)=>row.hidden=printState.hidden[i]);document.querySelectorAll('details').forEach((item,i)=>item.open=printState.open[i]);printState=null});
 if('IntersectionObserver' in window){const links=[...document.querySelectorAll('nav a')];const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){links.forEach(link=>{if(link.hash==='#'+entry.target.id)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current')})}})},{rootMargin:'-100px 0px -55% 0px'});document.querySelectorAll('main section').forEach(section=>observer.observe(section))}
 </script>
 </body>
