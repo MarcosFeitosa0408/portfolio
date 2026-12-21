@@ -56,12 +56,22 @@ window.addEventListener('DOMContentLoaded',()=>{
 const ham = document.getElementById('ham');
 const mob = document.getElementById('mobMenu');
 if(ham&&mob){
-  ham.addEventListener('click',()=>{
-    const open=mob.classList.toggle('open');
-    mob.setAttribute('aria-hidden',!open);
-  });
+  ham.setAttribute('aria-controls', mob.id);
+  function setMenuOpen(open){
+    mob.classList.toggle('open', open);
+    mob.setAttribute('aria-hidden', String(!open));
+    ham.setAttribute('aria-expanded', String(open));
+  }
+  setMenuOpen(mob.classList.contains('open'));
+  ham.addEventListener('click',()=>setMenuOpen(!mob.classList.contains('open')));
   document.querySelectorAll('.mobile-link').forEach(l=>{
-    l.addEventListener('click',()=>{mob.classList.remove('open');mob.setAttribute('aria-hidden','true');});
+    l.addEventListener('click',()=>setMenuOpen(false));
+  });
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape' && mob.classList.contains('open')){
+      setMenuOpen(false);
+      ham.focus();
+    }
   });
 }
 
